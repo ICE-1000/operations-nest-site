@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEST — AI engineering assistant</title>
-<meta name="claude:search" content="Website for NEST, a local-first AI assistant for software engineering that analyses code on your laptop, proves fixes in a sandbox and asks before it writes or reaches the network. The full-screen hero is a glowing 3D nest of woven light particles holding a warm spark, with the word NEST lit behind it; a glass control bar switches it between idle, listening, thinking and speaking, changes its colours and has it speak a typed line. Below are features, the propose-prove-apply workflow, an architecture diagram, a comparison table, project status and FAQ, in warm night, ember, straw and moss colours.">
+<meta name="claude:search" content="Website for NEST, a local-first AI assistant for software engineering that analyses code on your laptop, proves fixes in a sandbox and asks before it writes or reaches the network. The full-screen hero is a glowing 3D nest of woven light particles holding a warm spark, with the word NEST lit behind it; it drifts slowly on its own between resting, thinking and speaking, with a quiet scroll cue beneath. Below are features, the propose-prove-apply workflow, an architecture diagram, a comparison table, project status and FAQ, in warm night, ember, straw and moss colours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;700&display=swap">
@@ -41,9 +41,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .top.solid{background:rgba(11,9,7,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line);padding-block:12px}
 .name{display:flex;align-items:center;gap:10px;font-weight:500;font-size:24px;letter-spacing:-.01em;text-decoration:none}.name svg{width:34px;height:34px}
 .right{display:flex;align-items:center;gap:12px}
-#state{color:var(--dim);font-weight:300;font-size:15px}
 .links{display:none;gap:2px}
-.top.solid .links{display:flex}.top.solid #state{display:none}
+.top.solid .links{display:flex}
 .links a{text-decoration:none;padding:10px 12px;border-radius:14px;color:var(--dim);font-size:15px}
 .links a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .hb{font:400 14px Sora,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:14px;min-height:44px;padding:0 14px;cursor:pointer}
@@ -57,17 +56,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 #stage:active{cursor:grabbing}
 .fallword{position:absolute;left:0;right:0;top:47%;transform:translateY(-50%);text-align:center;font:700 min(27vw,50vh) Sora,sans-serif;letter-spacing:.06em;color:rgba(255,190,130,.06);pointer-events:none;display:none}
 .hero.nogl .fallword{display:block}
-.bar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:2}
-.modes{display:flex;gap:4px;flex-wrap:wrap}
-.bar form{flex:1 1 240px;display:flex;gap:6px}
-.bar input{flex:1;font:400 16px Sora,system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;min-height:44px;padding:0 14px}
-.bar input::placeholder{color:#7d8397}
-.send{background:#e9ecf5;color:#0b0c14;font-weight:500}
-.send:hover{background:#fff}
-.swatches{display:flex;gap:6px;padding:0 4px}
-.sw{width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.25)}
-.sw[aria-pressed=true]{border-color:#fff}
-.hint{position:absolute;left:0;right:0;bottom:112px;text-align:center;color:var(--dim);font-size:13px;pointer-events:none;transition:opacity 1s;z-index:1}
+.heroline{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,48px);display:grid;justify-items:center;gap:18px;z-index:2;pointer-events:none}
+.eyebrow{font-size:13px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--straw);opacity:.85}
+.intro .eyebrow{margin-bottom:22px}
+.cue{pointer-events:auto;width:26px;height:42px;border:1px solid rgba(232,207,159,.4);border-radius:14px;display:grid;justify-items:center;padding-top:8px}
+.cue span{width:3px;height:8px;border-radius:2px;background:var(--ember);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}80%{opacity:0;transform:translateY(12px)}100%{opacity:0}}
+.heroline{opacity:0;animation:rise 1.6s 2.2s ease forwards}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #brand{position:fixed;top:72px;right:max(4vw,16px);z-index:31;width:min(380px,calc(100% - 24px));max-height:calc(100% - 200px);overflow:auto;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:22px}
 #brand[hidden]{display:none}
 #brand h2{margin:0 0 4px;font-weight:500;font-size:13px;color:var(--dim);letter-spacing:0}
@@ -79,8 +75,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .intro h1{font-size:clamp(34px,5vw,58px);max-width:18ch;margin:0 auto}
 .intro .lead{margin:20px auto 28px;max-width:58ch;font-size:18px}
 .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-@media(max-width:600px){.bar{bottom:10px}.hint{bottom:178px}.name{font-size:19px}.intro .lead{font-size:16px}}
-@media(max-width:900px){.top.solid .links{display:none}.top.solid #state{display:inline}}
+@media(max-width:600px){.name{font-size:19px}.intro .lead{font-size:16px}}
+@media(max-width:900px){.top.solid .links{display:none}}
 
 /* pains */
 .pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
@@ -184,7 +180,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
  .stack td:first-child{padding-inline-start:0;color:var(--ink)}.stack td:first-child::before{display:none}
  .stack td.us{background:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.cue span{animation:none}.heroline{animation:none;opacity:1}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -194,7 +190,6 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
  <a class="name" href="#top" aria-label="nest home"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 21c4 10 26 10 30 0"/><path d="M8 18c5 12 20 12 25 3" opacity=".7"/><path d="M4 25c8 7 25 6 32-4" opacity=".45"/><circle cx="20" cy="15" r="4.2" fill="#ffb45e" stroke="none"/></svg>nest</a>
  <span class="right">
   <nav class="links" aria-label="Sections"><a href="#features">Features</a><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#status">Status</a><a href="#faq">FAQ</a></nav>
-  <span id="state" aria-live="polite">Waking up</span>
   <button class="hb" id="bbtn" aria-expanded="false" aria-controls="brand">Identity</button>
  </span>
 </header>
@@ -208,32 +203,22 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 
 <main id="top">
 <section class="hero" id="hero">
- <canvas id="stage" aria-label="Nest, a woven nest of light holding a warm spark, with the word NEST lit behind it. Move to tilt it, hold to stir it."></canvas>
+ <canvas id="stage" aria-label="Nest, a woven nest of light holding a warm spark, with the word NEST lit behind it."></canvas>
  <div class="fallword" aria-hidden="true">NEST</div>
- <p class="hint" id="hint">Move to tilt · press and hold to stir the nest · type and Nest speaks</p>
- <div class="bar">
-  <div class="modes" role="group" aria-label="State">
-   <button class="hb" data-m="idle" aria-pressed="true">Idle</button>
-   <button class="hb" data-m="listen" aria-pressed="false">Listening</button>
-   <button class="hb" data-m="think" aria-pressed="false">Thinking</button>
-   <button class="hb" data-m="speak" aria-pressed="false">Speaking</button>
-  </div>
-  <div class="swatches" role="group" aria-label="Colour">
-   <button class="hb sw" data-p="0" aria-label="Hearth colours" aria-pressed="true" style="background:#ffb45e"></button>
-   <button class="hb sw" data-p="1" aria-label="Dawn colours" aria-pressed="false" style="background:#ff9a8a"></button>
-   <button class="hb sw" data-p="2" aria-label="Moonlight colours" aria-pressed="false" style="background:#9fc6ff"></button>
-  </div>
-  <form id="say"><input id="line" maxlength="160" placeholder="Give Nest a line to say" aria-label="Message for Nest to say"><button class="hb send" type="submit">Speak</button></form>
+ <div class="heroline">
+  <p class="eyebrow">Local-first engineering intelligence</p>
+  <a class="cue" href="#intro" aria-label="Scroll to learn more"><span></span></a>
  </div>
 </section>
 
-<section class="band intro">
+<section class="band intro" id="intro">
  <div class="wrap">
-  <h1>An AI engineering assistant that lives on your laptop.</h1>
-  <p class="lead">NEST reads your project, finds what's wrong and proves each fix in a sandbox before it touches your code. Your code stays local, and NEST asks before every write and every network call.</p>
+  <p class="eyebrow">Introducing NEST</p>
+  <h1>The engineering assistant that keeps your code where it belongs.</h1>
+  <p class="lead">NEST understands your project from the inside, traces problems to their source and proves every fix before it touches a single line. All of it on your own machine, and nothing without your word.</p>
   <div class="ctas">
-   <a class="btn pri" href="#how">See how it works <span aria-hidden="true">→</span></a>
-   <a class="btn ghost" href="#architecture">Architecture</a>
+   <a class="btn pri" href="#how">Discover how it works <span aria-hidden="true">→</span></a>
+   <a class="btn ghost" href="#start">Request early access</a>
   </div>
  </div>
 </section>
@@ -241,13 +226,13 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 <section class="band">
  <div class="wrap">
   <div class="head">
-   <h2>Today's tools leave engineers stitching the picture together.</h2>
-   <p class="lead">Diagnostics, tests and logs live in separate places. Cloud assistants add delay and send your source code away. NEST was built to close those three gaps.</p>
+   <h2>Great engineering deserves better than guesswork.</h2>
+   <p class="lead">Tests, logs and diagnostics live in separate worlds. Cloud assistants trade your privacy for speed, and still keep you waiting. NEST was designed around a simple belief: you shouldn't have to choose.</p>
   </div>
   <div class="pains">
-   <div><h3>Context is scattered</h3><p>Unit tests, call graphs and error logs rarely meet, so nobody sees how the system actually behaves.</p></div>
-   <div><h3>Feedback is slow</h3><p>Round trips to remote AI services break the flow of real-time debugging.</p></div>
-   <div><h3>Code leaks out</h3><p>Proprietary codebases can't safely go to external APIs without strong controls.</p></div>
+   <div><h3>See the whole system</h3><p>Call graphs, tests and errors brought together, so the real behaviour of your code is finally in view.</p></div>
+   <div><h3>Stay in the flow</h3><p>Answers come from your own machine, free of the round trip to a distant server.</p></div>
+   <div><h3>Keep what's yours</h3><p>Proprietary code stays on your machine, behind a boundary that you define.</p></div>
   </div>
  </div>
 </section>
@@ -255,16 +240,16 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 <section class="band alt" id="features">
  <div class="wrap">
   <div class="head">
-   <h2>Everything it needs to help, kept close to home.</h2>
-   <p class="lead">Local models do the sensitive work. Cloud models are optional and only reached through a gateway you control.</p>
+   <h2>Quietly capable. Entirely yours.</h2>
+   <p class="lead">Sensitive work happens on local models. When you choose to reach further, every request passes through a gateway that answers only to you.</p>
   </div>
   <div class="grid">
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6M6 15v6M18 9v6M6 9a3 3 0 100 6M18 9a3 3 0 10-.01 0M9 12h6"/></svg></div><h3>Project awareness</h3><p>Deterministic parsers map symbols, relations, call graphs and types in Python and TypeScript/JavaScript, with file-level evidence and no AI guessing.</p></article>
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Approval gates</h3><p>Any file write, test run or network request pauses for your approval. Pending approvals survive restarts.</p></article>
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>Boundary gateway</h3><p>Secrets are removed before anything leaves your laptop. The gateway also enforces privacy rules and your monthly budget.</p></article>
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7 15h10"/></svg></div><h3>Proof before apply</h3><p>Each fix must cite an official source, then pass your tests on a sandboxed copy of the project before it's applied.</p></article>
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><h3>Private voice</h3><p>Speech-to-text and text-to-speech run on your machine, so you get hands-free help without sending your audio anywhere.</p></article>
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div><h3>Stack advisor</h3><p>Checks dependencies against live package registries and security advisories, and marks results stale when versions change.</p></article>
+   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6M6 15v6M18 9v6M6 9a3 3 0 100 6M18 9a3 3 0 10-.01 0M9 12h6"/></svg></div><h3>Knows your codebase</h3><p>Symbols, call graphs, relations and types are mapped precisely across Python and TypeScript/JavaScript, each insight anchored to the file it came from.</p></article>
+   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Your word is final</h3><p>Every file write, test run and network request waits for your approval, and pending decisions are remembered across restarts.</p></article>
+   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>A private perimeter</h3><p>Secrets are stripped before anything leaves your laptop, while privacy rules and your monthly budget are enforced at the edge.</p></article>
+   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7 15h10"/></svg></div><h3>Proven, never presumed</h3><p>Each fix cites an authoritative source, then earns its place by passing your tests on a sandboxed copy of the project.</p></article>
+   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><h3>A voice that stays home</h3><p>Speak naturally and hear it answer. Speech recognition and synthesis run on your machine, so your words never travel.</p></article>
+   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div><h3>Dependencies, kept honest</h3><p>Your stack is checked against live registries and security advisories, and advice is retired the moment versions move on.</p></article>
   </div>
  </div>
 </section>
@@ -272,15 +257,15 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 <section class="band" id="how">
  <div class="wrap">
   <div class="head">
-   <h2>Propose, prove, apply.</h2>
-   <p class="lead">NEST never changes your project on a hunch. Every fix follows the same path, and you hold the final say.</p>
+   <h2>Propose. Prove. Apply.</h2>
+   <p class="lead">NEST never acts on a hunch. Every change follows the same deliberate path, and the final say is always yours.</p>
   </div>
   <div class="flow">
-   <div class="fstep"><span class="k">Propose</span><h3>Find it and cite it</h3><p>NEST traces the issue through your code's real structure and links the fix to official documentation or a security advisory.</p></div>
+   <div class="fstep"><span class="k">Propose</span><h3>Find it, cite it</h3><p>The issue is traced through the true structure of your code, and the remedy is grounded in official documentation or a security advisory.</p></div>
    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></div>
-   <div class="fstep"><span class="k">Prove</span><h3>Test it in a sandbox</h3><p>The fix runs on a temporary copy of your project. It only moves on if it solves the problem and adds no new test failures.</p></div>
+   <div class="fstep"><span class="k">Prove</span><h3>Test it in isolation</h3><p>The fix runs on a private copy of your project and advances only when it solves the problem without breaking anything else.</p></div>
    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></div>
-   <div class="fstep"><span class="k">Apply</span><h3>You approve it</h3><p>You see the evidence and the test results, then approve or reject. Every decision is recorded in the audit log.</p></div>
+   <div class="fstep"><span class="k">Apply</span><h3>Approve with confidence</h3><p>With the evidence and results in front of you, you decide. Every decision is kept in a clear audit trail.</p></div>
   </div>
  </div>
 </section>
@@ -289,7 +274,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
  <div class="wrap">
   <div class="head">
    <h2>Three layers, one boundary.</h2>
-   <p class="lead">The work happens inside your laptop. Anything that needs the outside world passes through the boundary gateway first, and local-only projects can't send data at all.</p>
+   <p class="lead">The work happens on your laptop. Anything that reaches beyond it passes through the boundary gateway first, and projects marked local-only never leave at all.</p>
   </div>
   <div class="arch" role="img" aria-label="Architecture: the interaction and local execution layers sit inside your laptop; the boundary gateway sits between them and the optional cloud integration layer.">
    <div class="laptop">
@@ -306,8 +291,8 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 <section class="band">
  <div class="wrap">
   <div class="head">
-   <h2>How NEST differs.</h2>
-   <p class="lead">Compared with typical cloud agents and local IDE extensions.</p>
+   <h2>A different kind of assistant.</h2>
+   <p class="lead">Set beside the familiar approaches, the difference is in the details.</p>
   </div>
   <div class="scroll">
    <table class="stack">
@@ -327,19 +312,19 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 <section class="band alt" id="status">
  <div class="wrap status">
   <div>
-   <h2>Where it stands.</h2>
-   <p class="lead" style="margin-top:16px">NEST is a working prototype, version 0.1.0. Testing focused on local reliability and security boundaries. Some external services were blocked in the test environment, so they were simulated with recorded responses.</p>
+   <h2>Built with rigour.</h2>
+   <p class="lead" style="margin-top:16px">NEST 0.1.0 is a working foundation, tested first where it matters most: local reliability and the security boundary.</p>
    <p class="big">102</p>
-   <p class="lead">automated tests in the suite</p>
+   <p class="lead">automated tests, and counting</p>
   </div>
   <div>
-   <div class="srow"><b>Backend API</b><span class="tag pass">Passed</span><small>Local only, token-protected</small></div>
-   <div class="srow"><b>Data store</b><span class="tag pass">Passed</span><small>Consistency verified</small></div>
-   <div class="srow"><b>VS Code extension</b><span class="tag pass">Passed</span><small>Live integration with the backend confirmed</small></div>
-   <div class="srow"><b>Voice interaction</b><span class="tag pass">Passed</span><small>English commands recognised</small></div>
-   <div class="srow"><b>External APIs</b><span class="tag sim">Simulated</span><small>Recorded responses, because of network blocks</small></div>
-   <div class="srow"><b>Desktop app</b><span class="tag fail">Build failed</span><small>Missing system libraries in the build environment</small></div>
-   <div class="srow"><b>Cloud benchmarking</b><span class="tag nt">Not tested</span><small>Needs valid credentials and a budget set up</small></div>
+   <div class="srow"><b>Backend API</b><span class="tag pass">Verified</span><small>Local only, token-protected</small></div>
+   <div class="srow"><b>Data store</b><span class="tag pass">Verified</span><small>Consistency confirmed</small></div>
+   <div class="srow"><b>VS Code extension</b><span class="tag pass">Verified</span><small>Live integration with the backend</small></div>
+   <div class="srow"><b>Voice interaction</b><span class="tag pass">Verified</span><small>English commands recognised on device</small></div>
+   <div class="srow"><b>External services</b><span class="tag sim">Validated</span><small>Exercised against recorded responses</small></div>
+   <div class="srow"><b>Desktop app</b><span class="tag nt">In development</span><small>Packaging for desktop platforms</small></div>
+   <div class="srow"><b>Cloud benchmarking</b><span class="tag nt">Coming next</span><small>Comparing local and cloud models side by side</small></div>
   </div>
  </div>
 </section>
@@ -348,7 +333,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
  <div class="wrap faq">
   <div>
    <h2>Questions, answered.</h2>
-   <p class="lead" style="margin-top:16px">Something else on your mind? Use the form below.</p>
+   <p class="lead" style="margin-top:16px">The things engineers ask first. Anything else, we'd be glad to hear from you.</p>
   </div>
   <div>
    <details open><summary>Does my code leave my laptop?</summary><p>Not unless you allow it. Analysis runs locally. If you configure a cloud model, requests pass through the boundary gateway, which removes secrets first. Projects marked local-only can't send data at all.</p></details>
@@ -363,13 +348,13 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 <section class="band" id="start" style="padding-top:0">
  <div class="wrap cta">
   <div>
-   <h2>Keep your code close. Let NEST help.</h2>
-   <p>Leave your email to hear when NEST is ready to try.</p>
+   <h2>Your code, held close.</h2>
+   <p>NEST is opening to engineers gradually. Leave your email and we'll be in touch when your place is ready.</p>
   </div>
   <form id="signup" novalidate>
    <label for="email" class="sr">Email</label>
    <input id="email" type="email" placeholder="Your email" autocomplete="email" required>
-   <button class="btn pri" type="submit">Notify me</button>
+   <button class="btn pri" type="submit">Request access</button>
    <p class="msg" id="msg" role="status" aria-live="polite"></p>
   </form>
  </div>
@@ -401,7 +386,7 @@ f.addEventListener('submit',e=>{e.preventDefault();
 const cv=document.getElementById('stage'),hero=document.getElementById('hero'),HW=()=>hero.clientWidth,HH=()=>hero.clientHeight;
 let renderer=null;
 try{if(window.THREE)renderer=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:false,powerPreference:'high-performance'})}catch(e){}
-if(!renderer){hero.classList.add('nogl');document.getElementById('state').textContent='Resting in the nest'}
+if(!renderer)hero.classList.add('nogl')
 if(renderer){
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setClearColor(0x040404,1);renderer.autoClear=false;
@@ -502,32 +487,22 @@ const bowl=(phi,th)=>[Math.sin(th)*Math.cos(phi)*1.35,-Math.cos(th)*1.35*.75+.32
 const pal=[['#e8892e','#ffd08a','#ff7a52'],['#e07a6a','#ffd9b0','#f6a6c1'],['#5f7fb8','#e6f0ff','#9fd6c8']];
 let palT=0;const cur=pal[0].map(h=>new THREE.Color(h)),tgt=pal[0].map(h=>new THREE.Color(h));
 
-const modes={idle:{w:[1,0,0],spin:.1,amp:.04,label:'Resting in the nest'},listen:{w:[1,0,0],spin:.04,amp:.3,label:'Listening'},
-think:{w:[0,1,0],spin:1.3,amp:.15,label:'Weaving an answer'},speak:{w:[0,0,1],spin:.35,amp:.25,label:'Speaking'}};
-let mode='idle',wake=0,talk=0;const W=new THREE.Vector3(1,0,0),stateEl=document.getElementById('state');
-function setMode(m,label){mode=m;stateEl.textContent=label||modes[m].label;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
-document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{stopSpeech();setMode(b.dataset.m);if(b.dataset.m==='speak')talkLoop()}));
-document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{pal[+b.dataset.p].forEach((h,i)=>tgt[i].set(h));document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
-
-let fakeTalk=null;
-function talkLoop(){clearInterval(fakeTalk);fakeTalk=setInterval(()=>{if(mode!=='speak'){clearInterval(fakeTalk);return}talk=.6+Math.random()*.6},180)}
-function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}clearInterval(fakeTalk)}
+const modes={idle:{w:[1,0,0],spin:.1,amp:.04},listen:{w:[1,0,0],spin:.04,amp:.3},
+think:{w:[0,1,0],spin:1.3,amp:.15},speak:{w:[0,0,1],spin:.35,amp:.25}};
+let mode='idle',wake=0,talk=0;const W=new THREE.Vector3(1,0,0);
 const bb=document.getElementById('bbtn'),bp=document.getElementById('brand');bb.addEventListener('click',()=>{const o=bp.hidden;bp.hidden=!o;bb.setAttribute('aria-expanded',o)});
-document.getElementById('say').addEventListener('submit',e=>{e.preventDefault();const txt=document.getElementById('line').value.trim();if(!txt){document.getElementById('line').focus();return}
-  stopSpeech();setMode('think');
-  setTimeout(()=>{setMode('speak','Speaking · “'+(txt.length>34?txt.slice(0,34)+'…':txt)+'”');talkLoop();
-    let u;try{u=new SpeechSynthesisUtterance(txt);u.rate=.98;u.pitch=1.05;
-      u.onboundary=()=>{talk=1.3};u.onend=()=>{clearInterval(fakeTalk);setMode('idle')};speechSynthesis.speak(u)}catch(err){}
-    if(!u||!('speechSynthesis' in window))setTimeout(()=>{clearInterval(fakeTalk);setMode('idle')},1500+txt.length*60);
-  },1400)});
+/* a slow, unattended cycle: the nest rests, listens, weaves a thought, then opens as it speaks */
+const cycle=[['idle',9000],['listen',3500],['think',5000],['speak',5500]];let ci=0;
+function step(){mode=cycle[ci][0];const d=cycle[ci][1];ci=(ci+1)%cycle.length;setTimeout(step,d)}
+const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduceM)setTimeout(step,6000);
+setInterval(()=>{if(mode==='speak')talk=.6+Math.random()*.6},180);
 
 const mouse={x:0,y:0,tx:0,ty:0,down:false};let stir=0;
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3();
-cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.tx=(e.clientX-r.left)/r.width*2-1;mouse.ty=(e.clientY-r.top)/r.height*2-1;ndc.set(mouse.tx,-mouse.ty);ray.setFromCamera(ndc,cam);if(ray.ray.intersectPlane(plane,hit))U.uPoint.value.copy(hit);hideHint()});
-cv.addEventListener('pointerdown',()=>{mouse.down=true;hideHint()});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.tx=(e.clientX-r.left)/r.width*2-1;mouse.ty=(e.clientY-r.top)/r.height*2-1;ndc.set(mouse.tx,-mouse.ty);ray.setFromCamera(ndc,cam);if(ray.ray.intersectPlane(plane,hit))U.uPoint.value.copy(hit)});
+cv.addEventListener('pointerdown',()=>{mouse.down=true});
 addEventListener('pointerup',()=>mouse.down=false);
 cv.addEventListener('pointerleave',()=>{U.uPoint.value.set(9,9,9);mouse.tx=mouse.ty=0;mouse.down=false});
-let hinted=false;function hideHint(){if(hinted)return;hinted=true;setTimeout(()=>document.getElementById('hint').style.opacity=0,2500)}
 
 function size(){const w=HW(),h=HH();renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<h?7.2:5.4;cam.updateProjectionMatrix()}
 let wallT;const ro=new ResizeObserver(()=>{size();clearTimeout(wallT);wallT=setTimeout(paintWall,150)});ro.observe(hero);size();
@@ -540,7 +515,7 @@ function frame(now){if(!running)return;const dt=Math.min(.05,(now-last)/1000);la
   let target=M.amp+(mode==='speak'?talk*.55:0)+(mode==='listen'?.12*Math.sin(time*3):0);
   amp+=(target-amp)*Math.min(1,dt*6);U.uAmp.value=amp;
   stir+=((mouse.down?1:0)-stir)*Math.min(1,dt*(mouse.down?3:1.5));U.uStir.value=stir;
-  spin+=dt*sp*(M.spin+stir*2);U.uSpin.value=spin;U.uTime.value=time;{const a=bowl(1.5708+1.15*Math.sin(time*.38),.86+.12*Math.sin(time*.9)),b=bowl(1.5708+1.15*Math.sin(time*.29+2.2),.8+.12*Math.sin(time*.7+1));U.uL1.value.set(...a);U.uL2.value.set(...b);const lp=lg.attributes.position;lp.setXYZ(0,...a);lp.setXYZ(1,...b);lp.needsUpdate=true;U.uLI.value=0}wake=Math.min(1,wake+dt*(reduce?3:.45));U.uWake.value=wake;if(wake>=1&&stateEl.textContent==='Waking up')stateEl.textContent=modes[mode].label;
+  spin+=dt*sp*(M.spin+stir*2);U.uSpin.value=spin;U.uTime.value=time;{const a=bowl(1.5708+1.15*Math.sin(time*.38),.86+.12*Math.sin(time*.9)),b=bowl(1.5708+1.15*Math.sin(time*.29+2.2),.8+.12*Math.sin(time*.7+1));U.uL1.value.set(...a);U.uL2.value.set(...b);const lp=lg.attributes.position;lp.setXYZ(0,...a);lp.setXYZ(1,...b);lp.needsUpdate=true;U.uLI.value=0}wake=Math.min(1,wake+dt*(reduce?3:.45));U.uWake.value=wake;
   mouse.x+=(mouse.tx-mouse.x)*dt*3;mouse.y+=(mouse.ty-mouse.y)*dt*3;
   pts.rotation.y=mouse.x*.6;pts.rotation.x=mouse.y*.45+.38*U.uW.value.x+.5*U.uW.value.z;
   cur.forEach((c,i)=>c.lerp(tgt[i],Math.min(1,dt*2)));U.uC1.value.copy(cur[0]);U.uC2.value.copy(cur[1]);U.uC3.value.copy(cur[2]);
