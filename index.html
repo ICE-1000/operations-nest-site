@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEST — AI engineering assistant</title>
-<meta name="claude:search" content="Website for NEST, a local-first AI assistant for software engineering that analyses code on your laptop, proves fixes in a sandbox and asks before it writes or reaches the network. The full-screen hero is a glowing 3D nest of woven light particles holding a warm spark, with the word NEST lit behind it; it drifts slowly on its own between resting, thinking and speaking, with a quiet scroll cue beneath. Below are features, the propose-prove-apply workflow, an architecture diagram, a comparison table, project status and FAQ, in warm night, ember, straw and moss colours.">
+<meta name="claude:search" content="Website for NEST, a local-first AI engineering companion for Windows that understands code, proves fixes, ships releases and runs production from your laptop. A glowing 3D particle nest with NEST lit behind it opens the page; below are privacy promises, sourced cost statistics, a tabbed lifecycle (Understand, Advise, Prove, Build, Ship, Operate, Voice), principles from Toyota to Accelerate, a safety ladder of approvals, an evidence-backed diagnosis example, a value calculator, audiences, a private-briefing request form and numbered sources, in warm night, ember, straw and moss colours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;700&display=swap">
@@ -163,7 +163,122 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 .foot nav a{text-decoration:none;padding:8px 10px;border-radius:10px}
 .foot nav a:hover{color:var(--ink)}
 
+
+/* intro facts */
+.stages{list-style:none;padding:0;margin:44px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 0;color:var(--dim);font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.stages li+li::before{content:"·";margin:0 18px;color:var(--ember)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-block:1px solid var(--line);text-align:left}
+.facts div{padding:28px 26px}.facts div+div{border-left:1px solid var(--line)}
+.facts b{display:block;font-size:clamp(24px,2.6vw,32px);color:var(--ember);letter-spacing:-.02em;margin-bottom:8px}
+.facts span{color:var(--dim);font-size:14px;line-height:1.55;display:block}
+.pains.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ref{color:var(--straw);text-decoration:none;font-size:.72em;vertical-align:super;line-height:0;font-weight:400}
+.ref:hover{color:var(--ember)}
+
+/* cost */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.stat{margin:0;background:var(--night);padding:clamp(28px,3.5vw,44px);display:flex;flex-direction:column;gap:14px}
+.stat .num{font-size:clamp(48px,6vw,76px);font-weight:500;color:var(--ember);letter-spacing:-.03em;line-height:1}
+.stat>p:not(.num){color:var(--dim);font-size:16px;max-width:46ch}
+.stat figcaption{margin-top:auto;padding-top:10px;font-size:13px;color:#8a8178}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 14px;align-items:center;font-size:13px;color:var(--dim);margin-top:4px}
+.bars i{display:block;height:8px;min-width:8px;border-radius:4px;background:linear-gradient(90deg,var(--moss),var(--straw))}
+.bars i:nth-of-type(2){background:linear-gradient(90deg,var(--ember),var(--coral))}
+.bars em{font-style:normal;color:var(--ink);font-weight:500}
+
+/* lifecycle tabs */
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.tabs button{font:inherit;color:var(--ink);text-align:left;background:transparent;border:1px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.tabs button:hover{background:rgba(255,255,255,.04)}
+.tabs button b{display:block;font-size:15px}.tabs button span{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
+.tabs button[aria-selected=true]{border-color:rgba(255,180,94,.55);background:rgba(255,180,94,.07)}
+.tabs button[aria-selected=true] b{color:var(--ember)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);border:1px solid var(--line);border-radius:24px;padding:clamp(28px,4vw,48px);background:var(--card);animation:fade .5s ease}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin-bottom:14px}
+.panel p{color:var(--dim)}
+blockquote{margin:26px 0 0;padding:16px 20px;border-left:2px solid var(--ember);background:rgba(255,180,94,.05);border-radius:0 14px 14px 0;color:var(--straw);font-size:16px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.ticks li{position:relative;padding-left:28px;color:var(--dim);font-size:16px}
+.ticks li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px rgba(255,180,94,.6)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* principles */
+.prins{border-top:1px solid var(--line)}
+.prin{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:20px 44px;padding:36px 0;border-bottom:1px solid var(--line)}
+.prin>div:first-child b{display:block;color:var(--straw);font-size:16px}
+.prin small{display:block;color:#8a8178;font-size:13px;margin-top:6px}
+.prin h3{font-size:clamp(19px,1.8vw,22px);margin-bottom:10px}
+.prin p{color:var(--dim);font-size:16px}
+.apply{border-left:1px solid rgba(143,191,154,.4);padding-left:22px}
+.apply span{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--moss);margin-bottom:8px}
+
+/* safeguards */
+.ladder{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.ladder li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px 32px;align-items:start;padding:24px 28px;border-top:1px solid var(--line);background:var(--night)}
+.ladder li:first-child{border-top:0}
+.lv{justify-self:start;font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.ladder h3{font-size:18px;margin-bottom:6px}.ladder p{color:var(--dim);font-size:16px}
+.l1 .lv{background:rgba(143,191,154,.16);color:var(--moss)}
+.l2 .lv{background:rgba(190,200,150,.14);color:#c9d3a4}
+.l3 .lv{background:rgba(232,207,159,.14);color:var(--straw)}
+.l4 .lv{background:rgba(255,180,94,.16);color:var(--ember)}
+.l5 .lv{background:rgba(255,140,90,.18);color:#ffa476}
+.ladder .l6{background:radial-gradient(ellipse at 0% 50%,rgba(255,122,82,.12),transparent 60%),var(--bg2)}
+.l6 .lv{background:transparent;border:1px solid rgba(255,122,82,.6);color:#ffa489}
+.l6 h3{font-size:20px}
+
+/* evidence */
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.proofs{margin:36px 0 0;display:grid;gap:22px}
+.proofs div{border-top:1px solid var(--line);padding-top:18px}
+.proofs dt{font-weight:500}.proofs dd{margin:6px 0 0;color:var(--dim);font-size:16px}
+.chat{margin:0;border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,32px);background:radial-gradient(ellipse at 100% 0%,rgba(255,180,94,.08),transparent 60%),var(--bg2);display:grid;gap:16px;position:sticky;top:96px}
+.chat .q{justify-self:end;max-width:85%;background:rgba(232,207,159,.12);border:1px solid rgba(232,207,159,.25);border-radius:18px 18px 4px 18px;padding:12px 16px;font-size:15px}
+.chat .a{border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:18px;background:rgba(255,240,220,.03);font-size:15px;display:grid;gap:14px}
+.chain{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--dim)}
+.chain li::marker{color:var(--moss)}.chain .bad{color:#ffa489}.chain .bad::marker{color:#ffa489}
+.srcs{display:flex;flex-wrap:wrap;gap:6px}.srcs span{font-size:12.5px;border:1px solid var(--line);border-radius:10px;padding:4px 10px;color:var(--dim)}
+.next b{color:var(--ember)}
+.chat figcaption{font-size:13px;color:#8a8178;text-align:center}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ctrls{display:grid;gap:26px;margin-top:36px}
+.ctrls label{display:grid;gap:10px}
+.ctrls label>span{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.ctrls output{color:var(--ember);font-weight:500}
+input[type=range]{flex:none;width:100%;min-height:0;height:24px;padding:0;border:0;background:none;accent-color:var(--ember);cursor:pointer}
+.note{margin-top:22px;font-size:13px;color:#8a8178}
+.results{border:1px solid rgba(255,180,94,.3);border-radius:26px;background:radial-gradient(ellipse at 50% 120%,rgba(255,150,70,.16),transparent 65%),var(--night);overflow:hidden}
+.results div{padding:26px 30px;border-top:1px solid var(--line)}.results div:first-child{border-top:0}
+.results span{display:block;color:var(--dim);font-size:14px}
+.results b{display:block;font-size:clamp(32px,4vw,46px);color:var(--ink);letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.results div:nth-child(2) b{color:var(--ember)}
+
+/* briefing */
+.brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.brief label{display:grid;gap:6px;font-size:14px;color:var(--dim)}
+.brief .full{grid-column:1/-1}
+select,textarea{width:100%;min-height:50px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);padding:12px 18px;font:300 16px Sora,sans-serif}
+select option{background:var(--bg2)}
+textarea{resize:vertical;line-height:1.5}textarea::placeholder{color:#8a8178}
+.brief input{width:100%}
+
+/* sources and footer */
+.sources h2{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:400;border-top:1px solid var(--line);padding-top:40px;margin-bottom:18px}
+.sources ol{margin:0;padding-left:22px;columns:2;column-gap:56px;color:#8a8178;font-size:13.5px;line-height:1.6}
+.sources li{break-inside:avoid;margin-bottom:8px;scroll-margin-top:96px}
+.sources li:target{color:var(--straw)}
+.sources a{color:var(--dim)}
+.sig p{margin-top:10px;font-size:14px;color:#8a8178}
+footer .name{font-size:20px}
 @media(max-width:980px){
+ .facts,.pains.four{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}
+ .stats,.ev,.calc{grid-template-columns:minmax(0,1fr)}.chat{position:static}
+ .tabs{display:flex;overflow-x:auto;scrollbar-width:none}.tabs button{flex:0 0 auto}
+ .panel,.prin{grid-template-columns:minmax(0,1fr)}.apply{padding-left:18px}
+ .sources ol{columns:1}
  .head,.faq,.cta,.status{grid-template-columns:minmax(0,1fr)}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .flow{grid-template-columns:minmax(0,1fr)}.arrow svg{transform:rotate(90deg)}
@@ -171,7 +286,8 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 }
 @media(max-width:600px){
  body{font-size:16px}
- .grid,.pains{grid-template-columns:minmax(0,1fr)}
+ .grid,.pains,.pains.four,.facts{grid-template-columns:minmax(0,1fr)}.facts div{border-left:0!important;border-top:1px solid var(--line)}.facts div:first-child{border-top:0}
+ .ladder li{grid-template-columns:minmax(0,1fr)}.brief{grid-template-columns:minmax(0,1fr)}
  .hero .lead{font-size:16px}
  table{font-size:13px}
  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
@@ -180,7 +296,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
  .stack td:first-child{padding-inline-start:0;color:var(--ink)}.stack td:first-child::before{display:none}
  .stack td.us{background:none}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.cue span{animation:none}.heroline{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.panel{animation:none}.cue span{animation:none}.heroline{animation:none;opacity:1}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -189,7 +305,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 <header class="top" id="hdr">
  <a class="name" href="#top" aria-label="nest home"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 21c4 10 26 10 30 0"/><path d="M8 18c5 12 20 12 25 3" opacity=".7"/><path d="M4 25c8 7 25 6 32-4" opacity=".45"/><circle cx="20" cy="15" r="4.2" fill="#ffb45e" stroke="none"/></svg>nest</a>
  <span class="right">
-  <nav class="links" aria-label="Sections"><a href="#features">Features</a><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#status">Status</a><a href="#faq">FAQ</a></nav>
+  <nav class="links" aria-label="Sections"><a href="#privacy">Privacy</a><a href="#capabilities">Capabilities</a><a href="#principles">Principles</a><a href="#safeguards">Safeguards</a><a href="#value">Value</a><a href="#briefing">Briefing</a></nav>
   <button class="hb" id="bbtn" aria-expanded="false" aria-controls="brand">Identity</button>
  </span>
 </header>
@@ -214,59 +330,157 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 <section class="band intro" id="intro">
  <div class="wrap">
   <p class="eyebrow">Introducing NEST</p>
-  <h1>The engineering assistant that keeps your code where it belongs.</h1>
-  <p class="lead">NEST understands your project from the inside, traces problems to their source and proves every fix before it touches a single line. All of it on your own machine, and nothing without your word.</p>
+  <h1>An entire engineering department, living quietly on your laptop.</h1>
+  <p class="lead">NEST understands your code, proves its fixes before it touches anything, ships to production, and runs the infrastructure behind it. You talk to it like a colleague. It asks before anything that matters, and it cannot destroy what you have built. Everything stays on your computer: your ideas are never sent to anyone else.</p>
   <div class="ctas">
-   <a class="btn pri" href="#how">Discover how it works <span aria-hidden="true">→</span></a>
-   <a class="btn ghost" href="#start">Request early access</a>
+   <a class="btn pri" href="#briefing">Request a private briefing <span aria-hidden="true">→</span></a>
+   <a class="btn ghost" href="#capabilities">See what it does</a>
+  </div>
+  <ul class="stages" aria-label="What NEST does"><li>Understand</li><li>Advise</li><li>Build</li><li>Ship</li><li>Operate</li><li>Voice</li></ul>
+  <div class="facts">
+   <div><b>5 hosts</b><span>Vercel, Netlify, Render, Cloudflare Pages, GitHub Pages</span></div>
+   <div><b>Every fix</b><span>tested on a copy of your project before it is applied</span></div>
+   <div><b>0 secrets</b><span>ever shown to the AI. Tokens live in an encrypted vault</span></div>
+   <div><b>Local first</b><span>runs on your PC. The cloud is optional and budget-capped</span></div>
   </div>
  </div>
 </section>
 
-<section class="band">
+<section class="band alt" id="privacy">
  <div class="wrap">
   <div class="head">
-   <h2>Great engineering deserves better than guesswork.</h2>
-   <p class="lead">Tests, logs and diagnostics live in separate worlds. Cloud assistants trade your privacy for speed, and still keep you waiting. NEST was designed around a simple belief: you shouldn't have to choose.</p>
+   <h2>Your ideas stay yours. They never leave your computer.</h2>
+   <p class="lead">NEST lives on your own machine, not on someone else’s server. Your code, your plans, your conversations and your voice are kept in your system, and no one else sees them. Nothing is sent anywhere unless you decide it should be.</p>
   </div>
-  <div class="pains">
-   <div><h3>See the whole system</h3><p>Call graphs, tests and errors brought together, so the real behaviour of your code is finally in view.</p></div>
-   <div><h3>Stay in the flow</h3><p>Answers come from your own machine, free of the round trip to a distant server.</p></div>
-   <div><h3>Keep what's yours</h3><p>Proprietary code stays on your machine, behind a boundary that you define.</p></div>
+  <div class="pains four">
+   <div><h3>Runs on your PC</h3><p>Its AI brain, its memory and its voice all work on your laptop. It answers only to you.</p></div>
+   <div><h3>Nothing shared with others</h3><p>Your projects are not uploaded, collected or used to train anyone else’s AI.</p></div>
+   <div><h3>Private conversations</h3><p>Speech not meant for NEST is thrown away on the spot. It is never stored, logged or shown.</p></div>
+   <div><h3>The cloud only if you choose</h3><p>Off by default. If you switch it on, passwords and keys are removed first, every message is logged, you set the budget, and projects you mark private never leave.</p></div>
   </div>
  </div>
 </section>
 
-<section class="band alt" id="features">
+<section class="band" id="cost">
  <div class="wrap">
   <div class="head">
-   <h2>Quietly capable. Entirely yours.</h2>
-   <p class="lead">Sensitive work happens on local models. When you choose to reach further, every request passes through a gateway that answers only to you.</p>
+   <h2>The time and money lost to keeping things running, NEST gives back.</h2>
+   <p class="lead">Hours go to fixing instead of creating. Mistakes cost more the later they are caught. One overlooked security gap can cost millions. NEST is built to take that weight off your shoulders.</p>
   </div>
-  <div class="grid">
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6M6 15v6M18 9v6M6 9a3 3 0 100 6M18 9a3 3 0 10-.01 0M9 12h6"/></svg></div><h3>Knows your codebase</h3><p>Symbols, call graphs, relations and types are mapped precisely across Python and TypeScript/JavaScript, each insight anchored to the file it came from.</p></article>
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Your word is final</h3><p>Every file write, test run and network request waits for your approval, and pending decisions are remembered across restarts.</p></article>
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>A private perimeter</h3><p>Secrets are stripped before anything leaves your laptop, while privacy rules and your monthly budget are enforced at the edge.</p></article>
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/><path d="M7 15h10"/></svg></div><h3>Proven, never presumed</h3><p>Each fix cites an authoritative source, then earns its place by passing your tests on a sandboxed copy of the project.</p></article>
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><h3>A voice that stays home</h3><p>Speak naturally and hear it answer. Speech recognition and synthesis run on your machine, so your words never travel.</p></article>
-   <article class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></div><h3>Dependencies, kept honest</h3><p>Your stack is checked against live registries and security advisories, and advice is retired the moment versions move on.</p></article>
+  <div class="stats">
+   <figure class="stat"><p class="num">42%</p><p>of a developer’s week goes to maintenance: debugging, refactoring and dealing with bad code. That is 17.3 hours of a 41-hour week.</p><figcaption>Stripe, The Developer Coefficient, 2018 <a class="ref" href="#s1">[1]</a></figcaption></figure>
+   <figure class="stat"><p class="num">100×</p><p>Fixing a problem after delivery is often a hundred times more expensive than catching it during requirements and design.</p>
+    <div class="bars" aria-hidden="true"><span>Caught early</span><i style="width:2%"></i><em>1×</em><span>In production</span><i style="width:100%"></i><em>100×</em></div>
+    <figcaption>Boehm &amp; Basili, IEEE Computer, 2001 <a class="ref" href="#s2">[2]</a></figcaption></figure>
+   <figure class="stat"><p class="num">$4.88M</p><p>The global average cost of a data breach. Most breaches start with something known and unpatched, or a secret left where it should not be.</p><figcaption>IBM, Cost of a Data Breach Report, 2024 <a class="ref" href="#s3">[3]</a></figcaption></figure>
+   <figure class="stat"><p class="num">2×</p><p>Developers can complete some coding tasks up to twice as fast with generative AI. The gain goes to the teams that can trust the output.</p><figcaption>McKinsey, Unleashing developer productivity with generative AI, 2023 <a class="ref" href="#s4">[4]</a></figcaption></figure>
   </div>
  </div>
 </section>
 
-<section class="band" id="how">
+<section class="band alt" id="capabilities">
  <div class="wrap">
   <div class="head">
-   <h2>Propose. Prove. Apply.</h2>
-   <p class="lead">NEST never acts on a hunch. Every change follows the same deliberate path, and the final say is always yours.</p>
+   <h2>One companion, across the whole life of your software.</h2>
+   <p class="lead">Most AI tools write code and leave you with the consequences. NEST works across the whole cycle, and every step is checked by NEST’s own code, not just written by a model.</p>
   </div>
-  <div class="flow">
-   <div class="fstep"><span class="k">Propose</span><h3>Find it, cite it</h3><p>The issue is traced through the true structure of your code, and the remedy is grounded in official documentation or a security advisory.</p></div>
-   <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></div>
-   <div class="fstep"><span class="k">Prove</span><h3>Test it in isolation</h3><p>The fix runs on a private copy of your project and advances only when it solves the problem without breaking anything else.</p></div>
-   <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 6l6 6-6 6"/></svg></div>
-   <div class="fstep"><span class="k">Apply</span><h3>Approve with confidence</h3><p>With the evidence and results in front of you, you decide. Every decision is kept in a clear audit trail.</p></div>
+  <div class="tabs" role="tablist" aria-label="NEST across the software lifecycle">
+   <button role="tab" id="t-u" aria-controls="p-u" aria-selected="true"><b>Understand</b><span>Know the code</span></button>
+   <button role="tab" id="t-a" aria-controls="p-a" aria-selected="false" tabindex="-1"><b>Advise</b><span>Find the risk</span></button>
+   <button role="tab" id="t-p" aria-controls="p-p" aria-selected="false" tabindex="-1"><b>Prove</b><span>Test before apply</span></button>
+   <button role="tab" id="t-b" aria-controls="p-b" aria-selected="false" tabindex="-1"><b>Build</b><span>Idea to project</span></button>
+   <button role="tab" id="t-s" aria-controls="p-s" aria-selected="false" tabindex="-1"><b>Ship</b><span>Release &amp; deploy</span></button>
+   <button role="tab" id="t-o" aria-controls="p-o" aria-selected="false" tabindex="-1"><b>Operate</b><span>Run production</span></button>
+   <button role="tab" id="t-v" aria-controls="p-v" aria-selected="false" tabindex="-1"><b>Voice</b><span>Just talk</span></button>
   </div>
+  <div class="panel" role="tabpanel" id="p-u" aria-labelledby="t-u">
+   <div><h3>It reads your project the way your best engineer would, only exactly.</h3><p>NEST builds a precise map of every class, method and call from the code itself, plus git history, dependencies and test results, all kept in one local knowledge store.</p><blockquote>“Nest, which tests are failing, and what changed since yesterday?”</blockquote></div>
+   <ul class="ticks"><li>Class and sequence diagrams from parsed code, every arrow linked to its file and line, exportable as Mermaid.</li><li>A call graph that never guesses. Calls whose target cannot be proven are counted, never drawn.</li><li>Documentation kept honest. Docs that mention code which no longer exists are flagged with the exact line.</li><li>Desktop awareness. It knows which project you are in from the active window, with no screenshots.</li></ul>
+  </div>
+  <div class="panel" role="tabpanel" id="p-a" aria-labelledby="t-a" hidden>
+   <div><h3>It finds the risk before the risk finds you.</h3><p>NEST reviews your project the way a careful auditor would, and every finding points to exactly where it lives.</p></div>
+   <ul class="ticks"><li>Dependencies checked against live package registries and security advisories. Vulnerable or deprecated packages are flagged.</li><li>Security reviews, scans and investigations run on their own. Looking never needs permission.</li><li>Critical findings block a release until they are dealt with.</li><li>Every claim cites real files and lines. Code names that do not exist are flagged, not repeated.</li></ul>
+  </div>
+  <div class="panel" role="tabpanel" id="p-p" aria-labelledby="t-p" hidden>
+   <div><h3>Nothing is applied until your own tests agree.</h3><p>Every fix is tested on a copy of your project first. It passes only if the targeted test passes and nothing new fails.</p></div>
+   <ul class="ticks"><li>A failing test stops a fix.</li><li>File changes are versioned before writing. “Nest, undo that” puts it back.</li><li>Every change is read back to confirm it happened.</li><li>Every action is written to an audit log.</li></ul>
+  </div>
+  <div class="panel" role="tabpanel" id="p-b" aria-labelledby="t-b" hidden>
+   <div><h3>From an idea to a project you can stand behind.</h3><p>NEST researches, designs and builds, and holds every step to the same standard of evidence.</p></div>
+   <ul class="ticks"><li>Research is quote-checked. The AI may only state what it can quote, and two sites make a finding “verified”.</li><li>Invented package names are removed. Real ones are pinned to the latest release.</li><li>Builds run in a sandbox, apart from your working copy.</li><li>Run, install and commit ask first, with a secret scan before every commit.</li></ul>
+  </div>
+  <div class="panel" role="tabpanel" id="p-s" aria-labelledby="t-s" hidden>
+   <div><h3>Releases that are tagged, verified and reversible.</h3><p>Every release passes the same build, test, security and readiness checks, then deploys to the host you already use.</p></div>
+   <ul class="ticks"><li>Five hosts: Vercel, Netlify, Render, Cloudflare Pages and GitHub Pages.</li><li>A custom domain connected on any of the five, by voice.</li><li>Health-checked deployments with one-approval rollback.</li><li>Never a forced push. Anything aimed at production asks every time.</li></ul>
+  </div>
+  <div class="panel" role="tabpanel" id="p-o" aria-labelledby="t-o" hidden>
+   <div><h3>It keeps watch, so you can keep building.</h3><p>NEST knows each project’s environments and watches them every ten minutes. When something goes wrong, the alert reaches you at once, with the cause.</p><blockquote>“Nest, why does shop.example.com show a 526 error?”</blockquote></div>
+   <ul class="ticks"><li>Health checks, investigations and reports run on their own.</li><li>Production changes show the exact tool and arguments before you approve.</li><li>Restoring a production database takes a safety backup first, and you type its name to confirm.</li><li>Nothing in NEST can delete a database, a DNS record, a service, a container or a volume.</li></ul>
+  </div>
+  <div class="panel" role="tabpanel" id="p-v" aria-labelledby="t-v" hidden>
+   <div><h3>Ask out loud, without leaving your work.</h3><p>You talk to NEST like a colleague. It knows which project you are in and only interrupts for what matters.</p></div>
+   <ul class="ticks"><li>Listening and speaking both run on your laptop.</li><li>Speech not meant for NEST is thrown away on the spot: never stored, logged or shown.</li><li>One sentence can scan a codebase, check every dependency and ship a release.</li><li>It knows your project from the active window, with no screenshots.</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="principles">
+ <div class="wrap">
+  <div class="head">
+   <h2>Built on ideas that already made fortunes.</h2>
+   <p class="lead">Nothing in NEST’s design is a novelty for its own sake. Each behaviour applies a principle that the world’s best-run organisations have already proven, at scale, with results on record.</p>
+  </div>
+  <div class="prins">
+   <article class="prin"><div><b>Toyota Production System</b><small>Taiichi Ohno, 1988 <a class="ref" href="#s5">[5]</a></small></div><div><h3>Stop the line the moment something is wrong.</h3><p>Jidoka, automation with a human touch: machines that halt on a defect instead of passing it on. It made Toyota the benchmark for quality in manufacturing.</p></div><div class="apply"><span>How NEST applies it</span><p>Critical findings block a release. A failing test stops a fix. Production alerts reach you at once, with the cause.</p></div></article>
+   <article class="prin"><div><b>One-way and two-way doors</b><small>Jeff Bezos, 2015 shareholder letter <a class="ref" href="#s6">[6]</a></small></div><div><h3>Move fast on reversible decisions. Slow down on irreversible ones.</h3><p>Most decisions can be undone, and treating them as permanent makes a company slow. The few that cannot be undone deserve real deliberation.</p></div><div class="apply"><span>How NEST applies it</span><p>Reversible work runs on its own and can be undone. Production changes ask every time. Deletion is simply not possible.</p></div></article>
+   <article class="prin"><div><b>Theory of Constraints</b><small>Eliyahu Goldratt, The Goal, 1984 <a class="ref" href="#s7">[7]</a></small></div><div><h3>Improve the bottleneck. Everything else is an illusion of progress.</h3><p>A system moves only as fast as its slowest step. For most software businesses that step is not writing code; it is everything around it.</p></div><div class="apply"><span>How NEST applies it</span><p>NEST spends its effort on the slow steps: finding the cause, proving the fix, releasing safely, keeping production up.</p></div></article>
+   <article class="prin"><div><b>The checklist</b><small>Haynes et al., NEJM, 2009 <a class="ref" href="#s8">[8]</a></small></div><div><h3>Simple checks, run every time, save lives.</h3><p>A 19-item surgical checklist across eight hospitals cut deaths from 1.5% to 0.8% and complications from 11% to 7%.</p></div><div class="apply"><span>How NEST applies it</span><p>Every release passes the same build, test, security and readiness checks. Every change is read back to confirm it happened.</p></div></article>
+   <article class="prin"><div><b>Leverage</b><small>Andy Grove, High Output Management, 1983 <a class="ref" href="#s10">[10]</a></small></div><div><h3>A leader’s output is the output of everything they influence.</h3><p>Intel’s former CEO taught managers to choose high-leverage activities: the ones whose effect multiplies across the organisation.</p></div><div class="apply"><span>How NEST applies it</span><p>One sentence to NEST can scan a codebase, check every dependency and ship a release. Your judgement, multiplied.</p></div></article>
+   <article class="prin"><div><b>Delivery performance</b><small>Forsgren, Humble &amp; Kim, Accelerate, 2018 <a class="ref" href="#s11">[11]</a></small></div><div><h3>How you deliver software predicts how your company performs.</h3><p>Years of research across thousands of organisations found elite teams deploy more often, recover faster, and fail less, and that this tracks business results.</p></div><div class="apply"><span>How NEST applies it</span><p>Small verified releases, health-checked deployments, and one-approval rollback: the practices of elite teams, built in.</p></div></article>
+   <article class="prin"><div><b>Protected attention</b><small>Gloria Mark, Attention Span, 2023 <a class="ref" href="#s12">[12]</a></small></div><div><h3>Attention on a screen now lasts about 47 seconds.</h3><p>Two decades of workplace research show constant switching between apps and tasks drains focus and raises stress.</p></div><div class="apply"><span>How NEST applies it</span><p>You ask out loud, without leaving your work. NEST knows which project you are in and only interrupts for what matters.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="safeguards">
+ <div class="wrap">
+  <div class="head">
+   <h2>Autonomy where it is safe. Your signature where it counts.</h2>
+   <p class="lead">Every action NEST can take has a class and a policy. The closer an action gets to production, the more NEST needs from you, and it shows you the exact operation before you approve it.</p>
+  </div>
+  <ol class="ladder">
+   <li class="l1"><span class="lv">Runs on its own</span><div><h3>Read, check, diagnose, report</h3><p>Health checks, scans, security reviews and investigations.</p></div></li>
+   <li class="l2"><span class="lv">Saved first, undoable</span><div><h3>File changes</h3><p>Versioned before writing. “Nest, undo that” puts it back.</p></div></li>
+   <li class="l3"><span class="lv">Asks first</span><div><h3>Run, install, commit</h3><p>A secret scan before every commit. Never a forced push.</p></div></li>
+   <li class="l4"><span class="lv">Asks every time</span><div><h3>Anything aimed at production</h3><p>Shows the exact tool and arguments. One approval, one use. Change a detail and it asks again.</p></div></li>
+   <li class="l5"><span class="lv">Asks explicitly</span><div><h3>Restoring a production database</h3><p>Takes a safety backup first, and you must type the database’s name to confirm.</p></div></li>
+   <li class="l6"><span class="lv">Never</span><div><h3>Nothing in NEST can delete a database, a DNS record, a service, a container or a volume.</h3><p>Every change is read back to confirm it happened, every action is written to an audit log, and one command revokes every stored provider credential.</p></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="evidence">
+ <div class="wrap ev">
+  <div>
+   <h2>Evidence, not eloquence.</h2>
+   <p class="lead" style="margin-top:16px">An answer that sounds right is worth nothing in production. NEST is built so that it can show you why it is right.</p>
+   <dl class="proofs">
+    <div><dt>Every claim carries its source.</dt><dd>Answers about your project cite real files and lines. Code names that do not exist are flagged, not repeated.</dd></div>
+    <div><dt>Research is quote-checked.</dt><dd>The AI may only state what it can quote. NEST checks each quote against the stored page and rejects the rest. Two sites make a finding “verified”.</dd></div>
+    <div><dt>Packages are looked up live.</dt><dd>Invented package names are removed. Real ones are pinned to the latest release, and vulnerable or deprecated ones are flagged.</dd></div>
+    <div><dt>Your tests are the judge.</dt><dd>A fix passes only if nothing new fails and the targeted test passes, on a copy of your project.</dd></div>
+   </dl>
+  </div>
+  <figure class="chat">
+   <p class="q">Nest, why does shop.example.com show a 526 error?</p>
+   <div class="a">
+    <p>Cloudflare reaches your origin, but your origin’s certificate fails validation. Here is the chain I checked:</p>
+    <ol class="chain"><li>DNS resolves and the zone is proxied by Cloudflare.</li><li>SSL mode is Full (strict).</li><li class="bad">The origin certificate expired 3 days ago.</li></ol>
+    <div class="srcs"><span>Cloudflare API · SSL settings</span><span>Origin TLS handshake</span><span>Certificate expiry</span></div>
+    <p class="next"><b>Next step:</b> renew the origin certificate. Anything I change on Cloudflare waits for your approval.</p>
+   </div>
+   <figcaption>Illustrative example of a NEST diagnosis.</figcaption>
+  </figure>
  </div>
 </section>
 
@@ -309,6 +523,40 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
  </div>
 </section>
 
+<section class="band alt" id="value">
+ <div class="wrap calc">
+  <div>
+   <h2>Run your own numbers.</h2>
+   <p class="lead" style="margin-top:16px">Start from Stripe’s finding of 17.3 maintenance hours per developer each week <a class="ref" href="#s1">[1]</a>. Decide for yourself how much of that work NEST should take on. The rest is arithmetic.</p>
+   <div class="ctrls">
+    <label><span>Developers on your team <output id="o-dev">5</output></span><input type="range" id="c-dev" min="1" max="100" value="5"></label>
+    <label><span>Fully loaded cost per hour <output id="o-cost">$60</output></span><input type="range" id="c-cost" min="20" max="250" step="5" value="60"></label>
+    <label><span>Share of maintenance NEST handles <output id="o-share">25%</output></span><input type="range" id="c-share" min="5" max="60" step="5" value="25"></label>
+   </div>
+   <p class="note">The share is your assumption, not a NEST result. Based on 46 working weeks a year.</p>
+  </div>
+  <div class="results" aria-live="polite">
+   <div><span>Engineering time returned each year</span><b id="r-hours">995 hours</b></div>
+   <div><span>Value of that time</span><b id="r-value">$59,685</b></div>
+   <div><span>Equivalent full-time hires</span><b id="r-fte">0.5</b></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="who">
+ <div class="wrap">
+  <div class="head">
+   <h2>Made for the people who build and run things.</h2>
+   <p class="lead">Whether you work alone or run a studio, NEST carries the work that usually needs a whole team.</p>
+  </div>
+  <div class="grid">
+   <article class="card"><h3>Founders and solo builders</h3><p>The work of a reviewer, a release manager and an operations engineer, without the payroll. Brooks’s Law says adding people slows a late project; NEST adds capacity without adding people. <a class="ref" href="#s9">[9]</a></p></article>
+   <article class="card"><h3>Agencies and studios</h3><p>Many client projects, many hosts, many domains. NEST knows each project’s environments, watches them every ten minutes, and connects a custom domain on any of five hosts by voice.</p></article>
+   <article class="card"><h3>Small product teams</h3><p>Documentation that stays honest, dependencies checked against live advisories, and releases that are tagged, verified and reversible. The habits of elite teams, without the platform team. <a class="ref" href="#s11">[11]</a></p></article>
+  </div>
+ </div>
+</section>
+
 <section class="band alt" id="status">
  <div class="wrap status">
   <div>
@@ -333,7 +581,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
  <div class="wrap faq">
   <div>
    <h2>Questions, answered.</h2>
-   <p class="lead" style="margin-top:16px">The things engineers ask first. Anything else, we'd be glad to hear from you.</p>
+   <p class="lead" style="margin-top:16px">The things engineers ask first. Anything else, ask us in a private briefing.</p>
   </div>
   <div>
    <details open><summary>Does my code leave my laptop?</summary><p>Not unless you allow it. Analysis runs locally. If you configure a cloud model, requests pass through the boundary gateway, which removes secrets first. Projects marked local-only can't send data at all.</p></details>
@@ -345,26 +593,53 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
  </div>
 </section>
 
-<section class="band" id="start" style="padding-top:0">
+<section class="band" id="briefing" style="padding-top:0">
  <div class="wrap cta">
   <div>
-   <h2>Your code, held close.</h2>
-   <p>NEST is opening to engineers gradually. Leave your email and we'll be in touch when your place is ready.</p>
+   <p class="eyebrow" style="margin-bottom:18px">Private briefing</p>
+   <h2>See NEST work on your own project.</h2>
+   <p>A private briefing is a live session on a codebase of your choosing. You watch NEST scan it, find what is wrong, prove a fix, and tell you what it would take to ship. Your code stays on your machine throughout.</p>
   </div>
-  <form id="signup" novalidate>
-   <label for="email" class="sr">Email</label>
-   <input id="email" type="email" placeholder="Your email" autocomplete="email" required>
-   <button class="btn pri" type="submit">Request access</button>
+  <form id="brief" class="brief" novalidate>
+   <label><span>Name</span><input id="b-name" autocomplete="name" required></label>
+   <label><span>Work email</span><input id="b-email" type="email" autocomplete="email" required></label>
+   <label><span>Company</span><input id="b-co" autocomplete="organization"></label>
+   <label><span>Team size</span><select id="b-size"><option>Just me</option><option>2–10</option><option>11–50</option><option>51–200</option><option>More than 200</option></select></label>
+   <label class="full"><span>What would you hand to NEST first?</span><textarea id="b-first" rows="3" placeholder="For example: our checkout keeps breaking after deploys"></textarea></label>
+   <div class="full"><button class="btn pri" type="submit">Request my briefing</button></div>
    <p class="msg" id="msg" role="status" aria-live="polite"></p>
   </form>
+ </div>
+</section>
+
+<section class="band sources" id="sources" style="padding-top:0">
+ <div class="wrap">
+  <h2>Sources</h2>
+  <ol>
+   <li id="s1">Stripe and Harris Poll, <i>The Developer Coefficient</i>, September 2018. <a href="https://stripe.com/files/reports/the-developer-coefficient.pdf" rel="noopener">stripe.com</a></li>
+   <li id="s2">B. Boehm and V. Basili, “Software Defect Reduction Top 10 List”, <i>IEEE Computer</i> 34(1), 2001. <a href="https://doi.org/10.1109/2.962984" rel="noopener">doi.org</a></li>
+   <li id="s3">IBM Security, <i>Cost of a Data Breach Report 2024</i>. <a href="https://www.ibm.com/reports/data-breach" rel="noopener">ibm.com</a></li>
+   <li id="s4">McKinsey &amp; Company, “Unleashing developer productivity with generative AI”, June 2023. <a href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/unleashing-developer-productivity-with-generative-ai" rel="noopener">mckinsey.com</a></li>
+   <li id="s5">T. Ohno, <i>Toyota Production System: Beyond Large-Scale Production</i>, Productivity Press, 1988.</li>
+   <li id="s6">J. Bezos, 2015 Letter to Amazon Shareholders, April 2016.</li>
+   <li id="s7">E. Goldratt and J. Cox, <i>The Goal</i>, North River Press, 1984.</li>
+   <li id="s8">A. Haynes et al., “A Surgical Safety Checklist to Reduce Morbidity and Mortality in a Global Population”, <i>NEJM</i> 360:491–499, 2009. <a href="https://doi.org/10.1056/NEJMsa0810119" rel="noopener">doi.org</a></li>
+   <li id="s9">F. Brooks, <i>The Mythical Man-Month</i>, Addison-Wesley, 1975.</li>
+   <li id="s10">A. Grove, <i>High Output Management</i>, Random House, 1983.</li>
+   <li id="s11">N. Forsgren, J. Humble and G. Kim, <i>Accelerate</i>, IT Revolution, 2018.</li>
+   <li id="s12">G. Mark, <i>Attention Span</i>, Hanover Square Press, 2023.</li>
+  </ol>
  </div>
 </section>
 </main>
 
 <footer>
  <div class="wrap foot">
-  <a class="logo" href="#top" style="font-size:20px"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 21c4 10 26 10 30 0"/><path d="M8 18c5 12 20 12 25 3" opacity=".7"/><path d="M4 25c8 7 25 6 32-4" opacity=".45"/><circle cx="20" cy="15" r="4.2" fill="#ffb45e" stroke="none"/></svg>nest</a>
-  <nav aria-label="Footer"><a href="#features">Features</a><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#status">Status</a><a href="#faq">FAQ</a></nav>
+  <div class="sig">
+   <a class="name" href="#top" style="font-size:20px"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 21c4 10 26 10 30 0"/><path d="M8 18c5 12 20 12 25 3" opacity=".7"/><path d="M4 25c8 7 25 6 32-4" opacity=".45"/><circle cx="20" cy="15" r="4.2" fill="#ffb45e" stroke="none"/></svg>nest</a>
+   <p>Personal AI operating companion for Windows.<br>Created by Kennedy Musonda.</p>
+  </div>
+  <nav aria-label="Footer"><a href="#privacy">Privacy</a><a href="#capabilities">Capabilities</a><a href="#principles">Principles</a><a href="#safeguards">Safeguards</a><a href="#architecture">Architecture</a><a href="#value">Value</a><a href="#faq">FAQ</a><a href="#sources">Sources</a></nav>
   <span>© <span id="yr"></span> NEST</span>
  </div>
 </footer>
@@ -374,12 +649,28 @@ footer{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px)}
 document.getElementById('yr').textContent=new Date().getFullYear();
 const hdr=document.getElementById('hdr'),hero=document.getElementById('hero');
 const onS=()=>hdr.classList.toggle('solid',scrollY>hero.offsetHeight-80);addEventListener('scroll',onS,{passive:true});onS();
-const f=document.getElementById('signup'),em=document.getElementById('email'),msg=document.getElementById('msg');
-f.addEventListener('submit',e=>{e.preventDefault();
- if(!/^\S+@\S+\.\S+$/.test(em.value.trim())){msg.style.color='#ffa489';msg.textContent='Please enter a valid email address.';em.focus();return}
- msg.style.color='';msg.textContent='Thanks. Sign-up isn\u2019t connected yet on this preview, so nothing was sent.';f.reset();});
+
+/* lifecycle tabs */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(e.key==='Home')pick(tabs[0],1);else if(e.key==='End')pick(tabs[tabs.length-1],1);else if(d)pick(tabs[(i+d+tabs.length)%tabs.length],1)})});
+
+/* value calculator: Stripe's 17.3 maintenance hours a week, 46 working weeks, 41-hour week */
+const $=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString('en-US');
+function calc(){const dev=+$('c-dev').value,cost=+$('c-cost').value,share=+$('c-share').value/100,h=dev*17.3*share*46;
+ $('o-dev').textContent=dev;$('o-cost').textContent='$'+cost;$('o-share').textContent=Math.round(share*100)+'%';
+ $('r-hours').textContent=fmt(h)+' hours';$('r-value').textContent='$'+fmt(h*cost);$('r-fte').textContent=(h/(41*46)).toFixed(1)}
+['c-dev','c-cost','c-share'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+/* briefing form */
+const f=$('brief'),msg=$('msg');
+f.addEventListener('submit',e=>{e.preventDefault();msg.style.color='#ffa489';
+ if(!$('b-name').value.trim()){msg.textContent='Please tell us your name.';$('b-name').focus();return}
+ if(!/^\S+@\S+\.\S+$/.test($('b-email').value.trim())){msg.textContent='Please enter a valid work email.';$('b-email').focus();return}
+ msg.style.color='';msg.textContent='Thank you. Requests aren’t connected yet on this preview, so nothing was sent.';f.reset()});
 }
 </script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
